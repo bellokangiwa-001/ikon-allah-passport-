@@ -39,9 +39,15 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-// Protected routes
-app.use('/api', apiLimiter, authMiddleware, removeBgRoutes);
+console.log('========== DIAGNOSTIC TEST ==========');
 
+console.log('API LIMITER:', typeof apiLimiter);
+console.log('AUTH MIDDLEWARE:', typeof authMiddleware);
+console.log('REMOVE BG ROUTES:', typeof removeBgRoutes);
+
+console.log('=====================================');
+
+app.use('/api', apiLimiter, authMiddleware, removeBgRoutes);
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({
