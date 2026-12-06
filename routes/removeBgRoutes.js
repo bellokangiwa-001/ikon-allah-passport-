@@ -15,6 +15,8 @@ const upload = multer({
     fileSize: 15 * 1024 * 1024,
   },
   fileFilter: (req, file, callback) => {
+console.log('UPLOADED FILE:', file.originalname);
+console.log('UPLOADED MIME TYPE:', file.mimetype);
     const allowedTypes = [
       'image/jpeg',
       'image/png',
