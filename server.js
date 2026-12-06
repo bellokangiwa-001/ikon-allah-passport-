@@ -8,11 +8,13 @@ const authMiddleware = require('./middleware/authMiddleware');
 const removeBgRoutes = require('./routes/removeBgRoutes');
 
 const app = express();
+const cors = require('cors');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
 app.use(helmet());
 app.use(express.json());
+app.use(cors());
 
 // Main health check
 app.get('/', (req, res) => {
